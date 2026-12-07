@@ -1,0 +1,17 @@
+# Local PostgreSQL for development:  docker compose up -d
+services:
+  db:
+    image: postgres:16
+    container_name: smarterp-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: smarterp
+      POSTGRES_PASSWORD: smarterp
+      POSTGRES_DB: smarterp
+    ports:
+      - "5432:5432"
+    volumes:
+      - smarterp_pgdata:/var/lib/postgresql/data
+
+volumes:
+  smarterp_pgdata:
